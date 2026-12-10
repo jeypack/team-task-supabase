@@ -34,3 +34,30 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+###
+
+1. Lokal entwickeln
+   
+   SQL-Migrationen unter supabase/migrations/ erstellen.
+2. Lokal anwenden und testen
+   supabase db reset
+   
+   
+   Spielt alle Migrationen erneut ein und setzt die lokale Datenbank auf diesen Stand zurück.
+3. TypeScript-Typen generieren
+   supabase gen types typescript --schema public > types/database.types.ts
+4. Online-Projekt verbinden
+   supabase login
+   supabase link --project-ref DEINE_PROJECT_REF
+5. Migrationen online übertragen
+   
+   Erst prüfen:
+   supabase db push --dry-run --remote
+   
+   
+   Dann übertragen:
+   supabase db push --remote
+
+Wichtig: db reset verwenden wir hier nur lokal. Es löscht die lokale Datenbank und baut sie aus den Migrationen neu auf. Niemals versehentlich db reset --remote ausführen – das würde die entfernte Datenbank zurücksetzen.
