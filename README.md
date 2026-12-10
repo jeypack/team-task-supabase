@@ -61,3 +61,15 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
    supabase db push --remote
 
 Wichtig: db reset verwenden wir hier nur lokal. Es löscht die lokale Datenbank und baut sie aus den Migrationen neu auf. Niemals versehentlich db reset --remote ausführen – das würde die entfernte Datenbank zurücksetzen.
+
+alpha@test.local - Tester1234
+beta@test.local  - Getestet123
+delta@test.local - UndSoEins567
+
+### Unser bisheriger Zwischenstand:
+Tabelle / Funktion	Test	Ergebnis
+organizations	Eigene Organisationen sehen	OK
+memberships	Eigene Mitgliedschaften sehen	OK
+create_organization()	Organisation + Owner anlegen	OK
+projects	Projekte in eigener Organisation erstellen	OK
+projects	Nur eigene Organisationsprojekte sehen	OK
