@@ -65,6 +65,14 @@ Wichtig: db reset verwenden wir hier nur lokal. Es löscht die lokale Datenbank 
 alpha@test.local - Tester1234
 beta@test.local  - Getestet123
 delta@test.local - UndSoEins567
+gamma@test.local - dasNunWieda76
+
+| id                                   | email            | email_confirmed_at            | display_name | created_at                    |
+| ------------------------------------ | ---------------- | ----------------------------- | ------------ | ----------------------------- |
+| 67df98a2-4d37-4a78-82b4-cd9eddc68948 | alpha@test.local | 2026-12-10 18:11:08.310869+00 | null         | 2026-12-10 18:11:08.30708+00  |
+| a5df4b14-8868-472a-a6ed-043d42a353c8 | beta@test.local  | 2026-12-10 18:11:35.566311+00 | null         | 2026-12-10 18:11:35.562735+00 |
+| 3f882dd3-ea06-4c06-93c0-7f40907819b9 | delta@test.local | 2026-12-10 18:50:20.826448+00 | null         | 2026-12-10 18:50:20.809768+00 |
+| 9bd0e5b6-aa5e-4f75-886d-9e708d2e6790 | gamma@test.local | 2026-12-10 22:46:48.309817+00 | null         | 2026-12-10 22:46:48.2734+00   |
 
 ### Unser bisheriger Zwischenstand:
 Tabelle / Funktion	Test	Ergebnis
@@ -73,3 +81,23 @@ memberships	Eigene Mitgliedschaften sehen	OK
 create_organization()	Organisation + Owner anlegen	OK
 projects	Projekte in eigener Organisation erstellen	OK
 projects	Nur eigene Organisationsprojekte sehen	OK
+
+### Testübersicht: Membership-Verwaltung
+*Alle 14 Tests sind erfolgreich durchgelaufen (einschließlich der Vorbereitung für Test 12).*
+
+| Nr. |	Test | Ergebnis |
+| ----|------|----------|
+| 1	| allow-owner-add-member | PASS |
+| 2	| allow-owner-add-admin	| PASS |
+| 3	| allow-admin-add-member | PASS |
+| 4	| reject-admin-add-admin | PASS |
+| 5	| reject-member-add-member | PASS |
+| 6	| reject-cross-org-add-member	| PASS |
+| 7	| reject-duplicate-membership	| PASS |
+| 8	| allow-owner-update-member-role	| PASS |
+| 9	| reject-admin-update-member-role	| PASS |
+| 10	| reject-owner-role-change	| PASS |
+| 11	| allow-admin-remove-member	| PASS |
+| 12	| reject-admin-remove-admin	| PASS |
+| 13	| allow-owner-remove-admin	| PASS |
+| 14	| reject-owner-removal	| PASS |
