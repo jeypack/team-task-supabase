@@ -1,0 +1,2 @@
+
+export const buttonClasses = "cursor-pointer rounded-md bg-black px-3 py-1.5 text-white border border-gray-500 hover:bg-gray-800 focus:outline-none focus:ring-1 focus:ring-gray-400 focus:ring-offset-1 disabled:opacity-50";
