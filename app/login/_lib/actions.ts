@@ -29,5 +29,13 @@ export async function loginAction(
     return {error: "E-Mail oder Passwort ist nicht korrekt."};
   }
 
-  redirect("/dashboard");
+  // Systemrolle prüfen
+  const {data: isSuperAdmin, error: roleError} =
+    await supabase.rpc("is_super_admin");
+
+  if (roleError) {
+    return {error: "Die Benutzerberechtigung konnte nicht geprüft werden."};
+  }
+
+  redirect(isSuperAdmin ? "/admin" : "/dashboard");
 }
