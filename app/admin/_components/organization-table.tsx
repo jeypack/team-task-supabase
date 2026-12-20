@@ -20,17 +20,17 @@ const statusConfig = {
   active: {
     label: "Aktiv",
     icon: CheckCircle2,
-    className: "text-green-700 bg-green-50",
+    className: "text-green-400 bg-green-950",
   },
   suspended: {
     label: "Gesperrt",
     icon: PauseCircle,
-    className: "text-amber-700 bg-amber-50",
+    className: "text-amber-400 bg-amber-950",
   },
   archived: {
     label: "Archiviert",
     icon: Archive,
-    className: "text-gray-600 bg-gray-100",
+    className: "text-neutral-400 bg-neutral-800",
   },
 };
 
@@ -55,9 +55,11 @@ function formatDate(date: string) {
 export function OrganizationTable({organizations}: OrganizationTableProps) {
   if (organizations.length === 0) {
     return (
-      <div className="rounded-lg border border-gray-200 p-6 text-center">
-        <Building2 className="mx-auto mb-2 text-gray-400" size={28} />
-        <p className="font-medium">Noch keine Organisationen vorhanden.</p>
+      <div className="rounded-lg border border-neutral-700 bg-neutral-950 p-6 text-center">
+        <Building2 className="mx-auto mb-2 text-neutral-500" size={28} />
+        <p className="font-medium text-neutral-300">
+          Noch keine Organisationen vorhanden.
+        </p>
       </div>
     );
   }
@@ -66,20 +68,22 @@ export function OrganizationTable({organizations}: OrganizationTableProps) {
     <>
       {/* Mobile: Organisationskarten */}
       <div className="grid gap-3 md:hidden">
-        {organizations.map((organization) => (
+        {organizations.map((organization, index) => (
           <article
             key={organization.organization_id}
-            className="rounded-lg border border-gray-200 p-4"
+            className={`rounded-lg border border-neutral-800 p-4 ${
+              index % 2 === 0 ? "bg-neutral-950" : "bg-neutral-900"
+            }`}
           >
             <div className="mb-3 flex items-start justify-between gap-3">
-              <h3 className="font-semibold">
+              <h3 className="font-semibold text-neutral-100">
                 {organization.organization_name}
               </h3>
 
               <StatusBadge status={organization.organization_status} />
             </div>
 
-            <div className="space-y-1 text-sm text-gray-600">
+            <div className="space-y-1 text-sm text-neutral-400">
               <p>Owner: {organization.owner_email ?? "Kein Owner"}</p>
               <p>Erstellt am: {formatDate(organization.created_at)}</p>
             </div>
@@ -89,9 +93,9 @@ export function OrganizationTable({organizations}: OrganizationTableProps) {
 
       {/* Tablet/Desktop: Tabelle */}
       <div className="hidden overflow-x-auto md:block">
-        <table className="w-full border-collapse text-left text-sm">
+        <table className="w-full border-collapse text-left text-sm text-neutral-200">
           <thead>
-            <tr className="border-b border-gray-300">
+            <tr className="border-b border-neutral-700 bg-neutral-950">
               <th className="px-3 py-3">Organisation</th>
               <th className="px-3 py-3">Owner</th>
               <th className="px-3 py-3">Status</th>
@@ -100,12 +104,14 @@ export function OrganizationTable({organizations}: OrganizationTableProps) {
           </thead>
 
           <tbody>
-            {organizations.map((organization) => (
+            {organizations.map((organization, index) => (
               <tr
                 key={organization.organization_id}
-                className="border-b border-gray-200"
+                className={`border-b border-neutral-800 text-neutral-400 hover:border-neutral-600 ${
+                  index % 2 === 0 ? "bg-neutral-950" : "bg-neutral-900"
+                }`}
               >
-                <td className="px-3 py-3 font-medium">
+                <td className="px-3 py-3 font-medium text-neutral-200">
                   {organization.organization_name}
                 </td>
                 <td className="px-3 py-3">

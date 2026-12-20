@@ -11,60 +11,78 @@ const createOrganizationSchema = z.object({
     .trim()
     .min(2, "Der Organisationsname muss mindestens 2 Zeichen haben.")
     .max(100, "Der Organisationsname darf maximal 100 Zeichen haben."),
-  email: z
-    .string()
-    .trim()
-    .pipe(z.email("Bitte eine gültige E-Mail-Adresse eingeben.")),
+  ownerUserId: z.uuid("Bitte einen gültigen Owner auswählen."),
 });
+
+export type OwnerOption = {
+  user_id: string;
+  user_email: string;
+};
+
+export type SearchUsersResult = {
+  users: OwnerOption[];
+  error?: string;
+};
 
 export type CreateOrganizationState = {
   error?: string;
   success?: string;
 };
 
+// Benutzer für die Owner-Combobox suchen
+export async function searchUsersAction(
+  query: string,
+): Promise<SearchUsersResult> {
+  const searchTerm = query.trim();
+
+  if (searchTerm.length < 2) {
+    return {users: []};
+  }
+
+  const supabase = await createClient();
+
+  const {data, error} = await supabase.rpc("admin_search_users", {
+    _query: searchTerm,
+  });
+
+  if (error) {
+    return {
+      users: [],
+      error: "Die Benutzersuche ist fehlgeschlagen.",
+    };
+  }
+
+  return {
+    users: data ?? [],
+  };
+}
+
+// Organisation mit ausgewähltem Owner anlegen
 export async function createOrganizationAction(
   _prevState: CreateOrganizationState,
   formData: FormData,
 ): Promise<CreateOrganizationState> {
   const result = createOrganizationSchema.safeParse({
     name: formData.get("name"),
-    email: formData.get("email"),
+    ownerUserId: formData.get("ownerUserId"),
   });
 
   if (!result.success) {
     return {error: result.error.issues[0].message};
   }
 
-  const {name, email} = result.data;
+  const {name, ownerUserId} = result.data;
   const supabase = await createClient();
 
-  // Registrierten Benutzer anhand der E-Mail-Adresse suchen.
-  const {data: users, error: searchError} = await supabase.rpc(
-    "admin_find_user_by_email",
-    {_email: email},
-  );
-
-  if (searchError) {
-    return {error: "Der Benutzer konnte nicht gesucht werden."};
-  }
-
-  const owner = users?.[0];
-
-  if (!owner) {
-    return {
-      error:
-        "Unter dieser E-Mail-Adresse wurde kein registrierter Benutzer gefunden.",
-    };
-  }
-
-  // Organisation mit dem gefundenen Benutzer als Owner anlegen.
-  const {error: createError} = await supabase.rpc("admin_create_organization", {
+  const {error} = await supabase.rpc("admin_create_organization", {
     _name: name,
-    _owner_user_id: owner.user_id,
+    _owner_user_id: ownerUserId,
   });
 
-  if (createError) {
-    return {error: "Die Organisation konnte nicht angelegt werden."};
+  if (error) {
+    return {
+      error: "Die Organisation konnte nicht angelegt werden.",
+    };
   }
 
   revalidatePath("/admin");

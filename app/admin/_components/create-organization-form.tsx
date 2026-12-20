@@ -1,10 +1,12 @@
 "use client";
 
 import {useActionState} from "react";
-import {Building2, Plus, UserRound} from "lucide-react";
+import {Building2, Plus} from "lucide-react";
 import {createOrganizationAction} from "../_lib/actions";
 import type {CreateOrganizationState} from "../_lib/actions";
 import {buttonClasses} from "@/app/_lib/tailwind";
+import {OwnerCombobox} from "./owner-combobox";
+import {inputClasses} from "@/app/_lib/tailwind";
 
 const initialState: CreateOrganizationState = {};
 
@@ -17,14 +19,15 @@ export function CreateOrganizationForm() {
   return (
     <form
       action={formAction}
-      className="flex flex-col gap-4 rounded-lg border border-gray-200 p-4 sm:p-5"
+      className="flex flex-col gap-4 rounded-lg border border-neutral-400 p-4 sm:p-5"
     >
       <div>
         <h2 className="flex items-center gap-2 text-lg font-semibold">
           <Building2 size={20} />
           Organisation anlegen
         </h2>
-        <p className="mt-1 text-sm text-gray-500">
+
+        <p className="mt-1 text-sm text-neutral-500">
           Lege eine neue Kundenorganisation mit einem bestehenden Benutzer als
           Owner an.
         </p>
@@ -33,6 +36,7 @@ export function CreateOrganizationForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5 text-sm">
           <span className="font-medium">Organisationsname</span>
+
           <input
             type="text"
             name="name"
@@ -40,23 +44,11 @@ export function CreateOrganizationForm() {
             required
             minLength={2}
             maxLength={100}
-            className="rounded-md border border-gray-300 px-3 py-2.5 outline-none focus:border-gray-500 focus:ring-1 focus:ring-gray-400"
+            className={inputClasses + " rounded-md border border-neutral-600 outline-none focus:border-neutral-500 focus:ring-1 focus:ring-neutral-400"}
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 text-sm">
-          <span className="flex items-center gap-1.5 font-medium">
-            <UserRound size={15} />
-            Owner (E-Mail-Adresse)
-          </span>
-          <input
-            type="email"
-            name="email"
-            placeholder="owner@example.com"
-            required
-            className="rounded-md border border-gray-300 px-3 py-2.5 outline-none focus:border-gray-500 focus:ring-1 focus:ring-gray-400"
-          />
-        </label>
+        <OwnerCombobox />
       </div>
 
       {state.error && (
