@@ -55,6 +55,7 @@ async function EditOrganizationContent({params}: PageProps) {
   const organization = organizations.find(
     (item) => item.organization_id === id,
   );
+  console.log("organization", organization);
 
   if (!organization) {
     notFound();

@@ -71,6 +71,7 @@ export function EditOrganizationForm({
       <div className="flex flex-col gap-1.5 text-sm">
         <span className="font-medium text-neutral-200">Status</span>
         <ListboxSelect
+          key={`${organization.organization_id}-${organization.organization_status}`}
           name="status"
           defaultValue={organization.organization_status}
           options={statusOptions}
