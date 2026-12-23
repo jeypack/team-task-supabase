@@ -3,7 +3,7 @@ import {io} from "next/cache";
 import {logoutAction} from "./_lib/actions";
 import {redirect} from "next/navigation";
 import {createClient} from "@/lib/supabase/server";
-import {buttonClasses} from "@/app/_lib/tailwind";
+import {containerClasses, buttonClasses} from "@/app/_lib/tailwind";
 
 export default function DashboardPage() {
   return (
@@ -25,7 +25,7 @@ async function DashboardContent() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-6">
+    <main className={containerClasses}>
       <h1 className="text-2xl font-bold">Team Tasks</h1>
 
       <p>Du bist angemeldet.</p>

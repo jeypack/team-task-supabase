@@ -1,4 +1,12 @@
-import {Archive, Building2, CheckCircle2, PauseCircle} from "lucide-react";
+import Link from "next/link";
+import {
+  Archive,
+  Building2,
+  CheckCircle2,
+  PauseCircle,
+  Pencil,
+  Trash2,
+} from "lucide-react";
 
 export type OrganizationStatus = "active" | "suspended" | "archived";
 
@@ -52,10 +60,34 @@ function formatDate(date: string) {
   return new Date(date).toLocaleDateString("de-DE");
 }
 
+function OrganizationActions({organizationId}: {organizationId: string}) {
+  return (
+    <div className="flex items-center gap-3">
+      <Link
+        href={`/admin/organizations/${organizationId}`}
+        title="Organisation bearbeiten"
+        aria-label="Organisation bearbeiten"
+        className="text-neutral-400 transition-colors hover:text-neutral-100"
+      >
+        <Pencil size={17} />
+      </Link>
+
+      <Link
+        href={`/admin/organizations/delete/${organizationId}`}
+        title="Organisation löschen"
+        aria-label="Organisation löschen"
+        className="text-neutral-400 transition-colors hover:text-red-400"
+      >
+        <Trash2 size={17} />
+      </Link>
+    </div>
+  );
+}
+
 export function OrganizationTable({organizations}: OrganizationTableProps) {
   if (organizations.length === 0) {
     return (
-      <div className="rounded-lg border border-neutral-700 bg-neutral-950 p-6 text-center">
+      <div className="rounded-lg border border-neutral-700 bg-neutral-950 p-6 text-center w-full">
         <Building2 className="mx-auto mb-2 text-neutral-500" size={28} />
         <p className="font-medium text-neutral-300">
           Noch keine Organisationen vorhanden.
@@ -87,12 +119,18 @@ export function OrganizationTable({organizations}: OrganizationTableProps) {
               <p>Owner: {organization.owner_email ?? "Kein Owner"}</p>
               <p>Erstellt am: {formatDate(organization.created_at)}</p>
             </div>
+
+            <div className="mt-4 flex justify-end border-t border-neutral-800 pt-3">
+              <OrganizationActions
+                organizationId={organization.organization_id}
+              />
+            </div>
           </article>
         ))}
       </div>
 
       {/* Tablet/Desktop: Tabelle */}
-      <div className="hidden overflow-x-auto md:block">
+      <div className="hidden overflow-x-auto md:block w-full">
         <table className="w-full border-collapse text-left text-sm text-neutral-200">
           <thead>
             <tr className="border-b border-neutral-700 bg-neutral-950">
@@ -100,6 +138,7 @@ export function OrganizationTable({organizations}: OrganizationTableProps) {
               <th className="px-3 py-3">Owner</th>
               <th className="px-3 py-3">Status</th>
               <th className="px-3 py-3">Erstellt am</th>
+              <th className="px-3 py-3 text-right">Aktionen</th>
             </tr>
           </thead>
 
@@ -122,6 +161,13 @@ export function OrganizationTable({organizations}: OrganizationTableProps) {
                 </td>
                 <td className="px-3 py-3">
                   {formatDate(organization.created_at)}
+                </td>
+                <td className="px-3 py-3">
+                  <div className="flex justify-end">
+                    <OrganizationActions
+                      organizationId={organization.organization_id}
+                    />
+                  </div>
                 </td>
               </tr>
             ))}

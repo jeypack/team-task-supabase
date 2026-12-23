@@ -1,16 +1,19 @@
+import Link from "next/link";
 import {Suspense} from "react";
 import {io} from "next/cache";
 import {redirect} from "next/navigation";
+import {Building2, Users, Settings} from "lucide-react";
 import {createClient} from "@/lib/supabase/server";
-import {logoutAction} from "./_lib/actions";
-import {OrganizationTable} from "./_components/organization-table";
-import type {Organization} from "./_components/organization-table";
-import {CreateOrganizationForm} from "./_components/create-organization-form";
-import {buttonClasses} from "@/app/_lib/tailwind";
+import {logoutAction} from "@/app/admin/_lib/actions";
+import {containerClasses, buttonClasses} from "@/app/_lib/tailwind";
 
 export default function AdminPage() {
   return (
-    <Suspense fallback={<p className="p-6">Adminbereich wird geladen ...</p>}>
+    <Suspense
+      fallback={
+        <p className="p-6 text-neutral-400">Adminbereich wird geladen ...</p>
+      }
+    >
       <AdminContent />
     </Suspense>
   );
@@ -34,7 +37,7 @@ async function AdminContent() {
     redirect("/dashboard");
   }
 
-  const {data: organizationData, error: organizationError} = await supabase.rpc(
+  const {data: organizations, error: organizationError} = await supabase.rpc(
     "admin_list_organizations",
   );
 
@@ -42,12 +45,17 @@ async function AdminContent() {
     throw new Error("Organisationen konnten nicht geladen werden.");
   }
 
-  const organizations = (organizationData ?? []) as Organization[];
+  const organizationCount = organizations?.length ?? 0;
 
   return (
-    <main className="flex min-h-screen flex-col gap-8 p-6">
-      <header className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Team Tasks – Administration</h1>
+    <main className={containerClasses}>
+      <header className="flex items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-neutral-100">
+            Team Tasks – Administration
+          </h1>
+          <p className="text-sm text-neutral-400">Plattformverwaltung</p>
+        </div>
 
         <form action={logoutAction}>
           <button type="submit" className={buttonClasses}>
@@ -57,18 +65,62 @@ async function AdminContent() {
       </header>
 
       <section className="flex flex-col gap-4">
-        <div>
-          <h2 className="text-xl font-semibold">Kundenorganisationen</h2>
-          <p className="text-sm text-gray-500">
-            Übersicht aller registrierten Kundenorganisationen.
-          </p>
-        </div>
-        <CreateOrganizationForm />
-        <p>
-          Anzahl Organisationen: <strong>{organizations.length}</strong>
-        </p>
+        <h2 className="text-xl font-semibold text-neutral-100">Übersicht</h2>
 
-        <OrganizationTable organizations={organizations} />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Link
+            href="/admin/organizations"
+            className="rounded-lg border border-neutral-800 bg-neutral-950 p-5 transition-colors hover:bg-neutral-900"
+          >
+            <Building2 size={24} className="mb-3 text-neutral-400" />
+
+            <h3 className="font-semibold text-neutral-100">
+              Kundenorganisationen
+            </h3>
+
+            <p className="mt-1 text-sm text-neutral-400">
+              Organisationen verwalten und bearbeiten.
+            </p>
+
+            <p className="mt-4 text-2xl font-semibold text-neutral-100">
+              {organizationCount}
+            </p>
+
+            <p className="text-xs text-neutral-500">
+              Registrierte Organisationen
+            </p>
+          </Link>
+
+          <div className="rounded-lg border border-neutral-800 bg-neutral-950 p-5 opacity-60">
+            <Users size={24} className="mb-3 text-neutral-400" />
+
+            <h3 className="font-semibold text-neutral-100">
+              Benutzerverwaltung
+            </h3>
+
+            <p className="mt-1 text-sm text-neutral-400">
+              Plattformbenutzer verwalten.
+            </p>
+
+            <p className="mt-4 text-xs text-neutral-500">
+              Noch nicht implementiert
+            </p>
+          </div>
+
+          <div className="rounded-lg border border-neutral-800 bg-neutral-950 p-5 opacity-60">
+            <Settings size={24} className="mb-3 text-neutral-400" />
+
+            <h3 className="font-semibold text-neutral-100">Einstellungen</h3>
+
+            <p className="mt-1 text-sm text-neutral-400">
+              Plattformkonfiguration verwalten.
+            </p>
+
+            <p className="mt-4 text-xs text-neutral-500">
+              Noch nicht implementiert
+            </p>
+          </div>
+        </div>
       </section>
     </main>
   );

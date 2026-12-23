@@ -14,6 +14,18 @@ const createOrganizationSchema = z.object({
   ownerUserId: z.uuid("Bitte einen gültigen Owner auswählen."),
 });
 
+const updateOrganizationSchema = z.object({
+  organizationId: z.uuid("Ungültige Organisations-ID."),
+  name: z
+    .string()
+    .trim()
+    .min(2, "Der Organisationsname muss mindestens 2 Zeichen haben.")
+    .max(100, "Der Organisationsname darf maximal 100 Zeichen haben."),
+  status: z.enum(["active", "suspended", "archived"], {
+    error: "Bitte einen gültigen Status auswählen.",
+  }),
+});
+
 export type OwnerOption = {
   user_id: string;
   user_email: string;
@@ -25,6 +37,11 @@ export type SearchUsersResult = {
 };
 
 export type CreateOrganizationState = {
+  error?: string;
+  success?: string;
+};
+
+export type UpdateOrganizationState = {
   error?: string;
   success?: string;
 };
@@ -90,6 +107,42 @@ export async function createOrganizationAction(
   return {
     success: `Die Organisation "${name}" wurde erfolgreich angelegt.`,
   };
+}
+
+// Organisation bearbeiten
+export async function updateOrganizationAction(
+  _prevState: UpdateOrganizationState,
+  formData: FormData,
+): Promise<UpdateOrganizationState> {
+  const result = updateOrganizationSchema.safeParse({
+    organizationId: formData.get("organizationId"),
+    name: formData.get("name"),
+    status: formData.get("status"),
+  });
+
+  if (!result.success) {
+    return {error: result.error.issues[0].message};
+  }
+
+  const {organizationId, name, status} = result.data;
+  const supabase = await createClient();
+
+  const {error} = await supabase.rpc("admin_update_organization", {
+    _org_id: organizationId,
+    _name: name,
+    _status: status,
+  });
+
+  if (error) {
+    return {
+      error: "Die Organisation konnte nicht aktualisiert werden.",
+    };
+  }
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/organizations");
+
+  redirect("/admin/organizations");
 }
 
 export async function logoutAction() {
