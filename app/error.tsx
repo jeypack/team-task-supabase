@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {CircleAlert, House, RotateCcw} from "lucide-react";
-import {buttonClasses} from "@/app/_lib/tailwind";
+import {containerClasses, buttonClasses} from "@/app/_lib/tailwind";
 
 type ErrorPageProps = {
   error: Error & {digest?: string};
@@ -11,7 +11,7 @@ type ErrorPageProps = {
 
 export default function ErrorPage({error, reset}: ErrorPageProps) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-black p-6">
+    <main className={containerClasses}>
       <section className="w-full max-w-md rounded-lg border border-neutral-800 bg-neutral-950 p-6 text-center shadow-xl sm:p-8">
         <div className="mx-auto flex size-14 items-center justify-center rounded-full border border-red-950 bg-red-950/30 text-red-400">
           <CircleAlert size={28} />

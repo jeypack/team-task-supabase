@@ -4,6 +4,7 @@ import Link from "next/link";
 import {redirect} from "next/navigation";
 import {ArrowLeft, Trash2} from "lucide-react";
 import {createClient} from "@/lib/supabase/server";
+import {containerClasses} from "@/app/_lib/tailwind";
 
 type PageProps = {
   params: Promise<{id: string}>;
@@ -39,7 +40,7 @@ async function DeleteOrganizationContent({params}: PageProps) {
   }
 
   return (
-    <main className="flex min-h-screen flex-col gap-6 p-6">
+    <main className={containerClasses}>
       <header className="flex flex-col gap-3">
         <Link
           href="/admin/organizations"

@@ -6,6 +6,7 @@ import {ArrowLeft} from "lucide-react";
 import {createClient} from "@/lib/supabase/server";
 import {EditOrganizationForm} from "@/app/admin/_components/edit-organization-form";
 import type {Organization} from "@/app/admin/_components/organization-table";
+import {containerClasses} from "@/app/_lib/tailwind";
 
 type PageProps = {
   params: Promise<{id: string}>;
@@ -60,8 +61,8 @@ async function EditOrganizationContent({params}: PageProps) {
   }
 
   return (
-    <main className="flex min-h-screen flex-col gap-6 p-6">
-      <header className="flex flex-col gap-3">
+    <main className={containerClasses}>
+      <header className="flex flex-col gap-3 w-full">
         <Link
           href="/admin/organizations"
           className="inline-flex w-fit items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-neutral-100"
@@ -80,7 +81,7 @@ async function EditOrganizationContent({params}: PageProps) {
         </div>
       </header>
 
-      <section className="w-full max-w-2xl">
+      <section className="w-full">
         <EditOrganizationForm organization={organization} />
       </section>
     </main>

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import {FileQuestion, House} from "lucide-react";
-import {buttonClasses} from "@/app/_lib/tailwind";
+import {containerClasses, buttonClasses} from "@/app/_lib/tailwind";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-black p-6">
+    <main className={containerClasses}>
       <section className="w-full max-w-md rounded-lg border border-neutral-800 bg-neutral-950 p-6 text-center shadow-xl sm:p-8">
         <div className="mx-auto flex size-14 items-center justify-center rounded-full border border-neutral-800 bg-neutral-900 text-neutral-300">
           <FileQuestion size={28} />

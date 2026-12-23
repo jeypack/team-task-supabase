@@ -49,7 +49,7 @@ async function AdminContent() {
 
   return (
     <main className={containerClasses}>
-      <header className="flex items-center justify-between gap-4">
+      <header className="flex items-center justify-between gap-4 w-full">
         <div>
           <h1 className="text-2xl font-bold text-neutral-100">
             Team Tasks – Administration

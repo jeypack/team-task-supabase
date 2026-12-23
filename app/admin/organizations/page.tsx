@@ -51,7 +51,7 @@ async function OrganizationsContent() {
 
   return (
     <main className={containerClasses}>
-      <header>
+      <header className="flex flex-col justify-start items-start gap-3 w-full">
         <h1 className="text-2xl font-bold text-neutral-100">
           Kundenorganisationen
         </h1>
