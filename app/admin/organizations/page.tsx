@@ -1,6 +1,8 @@
 import {Suspense} from "react";
 import {io} from "next/cache";
+import Link from "next/link";
 import {redirect} from "next/navigation";
+import {ArrowLeft} from "lucide-react";
 import {createClient} from "@/lib/supabase/server";
 import {OrganizationTable} from "@/app/admin/_components/organization-table";
 import type {Organization} from "@/app/admin/_components/organization-table";
@@ -52,6 +54,13 @@ async function OrganizationsContent() {
   return (
     <main className={containerClasses}>
       <header className="flex flex-col justify-start items-start gap-3 w-full">
+        <Link
+          href="/admin"
+          className="inline-flex w-fit items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-neutral-100"
+        >
+          <ArrowLeft size={16} />
+          Zurück zum Adminbereich
+        </Link>
         <h1 className="text-2xl font-bold text-neutral-100">
           Kundenorganisationen
         </h1>
