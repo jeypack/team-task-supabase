@@ -101,3 +101,16 @@ projects	Nur eigene Organisationsprojekte sehen	OK
 | 12	| reject-admin-remove-admin	| PASS |
 | 13	| allow-owner-remove-admin	| PASS |
 | 14	| reject-owner-removal	| PASS |
+
+### Vollständiger Schema-Dump über das Terminal
+supabase db dump --local --schema public -f supabase/live-schema.sql
+
+### Ungenützte Images löschen
+docker image prune -a
+
+### Zeigt alle Container, auch gestoppte.
+docker ps -a
+
+### Zeigt den Speicherverbrauch.
+docker system df
+
